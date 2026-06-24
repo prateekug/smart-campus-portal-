@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Smart Campus Portal</title>
+  <meta name="description" content="Create your Smart Campus Portal account." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Decorative floating leaves -->
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌿</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌱</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌿</span>
+  <span class="leaf">🍃</span>
+
+  <div class="login-page">
+
+    <!-- Hero / Branding -->
+    <div class="login-hero">
+      <span class="campus-logo">🌿</span>
+      <h1>Smart Campus Portal</h1>
+      <p>Green Campus · Service &amp; Support System</p>
+    </div>
+
+    <!-- Signup Card -->
+    <div class="login-card">
+      <h2 style="font-size:1.15rem;font-weight:700;color:var(--green-300);margin-bottom:1.5rem;text-align:center;letter-spacing:0.01em;">
+        Create Your Account
+      </h2>
+
+      <form id="signupForm" autocomplete="off">
+
+        <div class="form-group">
+          <label for="sName">Full Name</label>
+          <input type="text" id="sName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sEmail">Email Address</label>
+          <input type="email" id="sEmail" placeholder="you@campus.edu" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sRole">I am a</label>
+          <select id="sRole">
+            <option value="student">🎓 Student</option>
+            <option value="admin">🛡️ Admin / Staff</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sPassword">Password</label>
+          <input type="password" id="sPassword" placeholder="Min. 6 characters" required />
+        </div>
+
+        <div class="form-group">
+          <label for="sConfirm">Confirm Password</label>
+          <input type="password" id="sConfirm" placeholder="Re-enter password" required />
+        </div>
+
+        <div id="adminNotice" style="display:none;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:10px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.78rem;color:#fbbf24;">
+          ⚠️ Admin accounts require pre-approval. Your email must be whitelisted by an existing admin.
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="signupBtn">
+          <span>✏️</span> Create Account
+        </button>
+
+      </form>
+
+      <p style="text-align:center;margin-top:1.25rem;font-size:0.8rem;color:var(--text-secondary);">
+        Already have an account?
+        <a href="index.html" style="color:var(--green-400);text-decoration:underline;">Sign In</a>
+      </p>
+    </div>
+
+    <p style="margin-top:2rem;font-size:0.75rem;color:rgba(110,231,183,0.45);text-align:center;">
+      🌱 Committed to a Greener, Smarter Campus
+    </p>
+
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/auth.js"></script>
+
+  <script>
+    // Show admin notice when admin role is selected
+    document.getElementById('sRole').addEventListener('change', function() {
+      document.getElementById('adminNotice').style.display =
+        this.value === 'admin' ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

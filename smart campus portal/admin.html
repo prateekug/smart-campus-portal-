@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Smart Campus Portal</title>
+  <meta name="description" content="Admin panel to manage, assign, and resolve campus service requests." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Decorative leaves -->
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌿</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌱</span>
+  <span class="leaf">🍃</span>
+  <span class="leaf">🌿</span>
+  <span class="leaf">🍃</span>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <span class="brand-icon">🌿</span>
+      Smart Campus Portal
+    </a>
+    <div class="navbar-right">
+      <span class="nav-badge admin">🛡️ <span id="navUserName">Admin</span></span>
+      <a href="index.html" class="btn-logout">⏻ Logout</a>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+      <h1>🛡️ Admin Control Panel</h1>
+      <p>View all incoming service requests and manage their status.</p>
+    </div>
+
+    <!-- Admin Stats Row -->
+    <div class="stats-row" id="adminStatsRow">
+      <div class="stat-card">
+        <span class="stat-icon">📋</span>
+        <div class="stat-value" id="aStatTotal">0</div>
+        <div class="stat-label">Total Tickets</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⏳</span>
+        <div class="stat-value" id="aStatPending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🔧</span>
+        <div class="stat-value" id="aStatProgress">0</div>
+        <div class="stat-label">In Progress</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div class="stat-value" id="aStatResolved">0</div>
+        <div class="stat-label">Resolved</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🔴</span>
+        <div class="stat-value" id="aStatHigh">0</div>
+        <div class="stat-label">High Priority</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="section-card" style="padding:1rem 1.5rem;margin-bottom:1.25rem;animation-delay:0.1s">
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
+        <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;">Filter:</label>
+        <button class="btn btn-sm filter-btn active-filter" onclick="filterRequests('All')" id="filterAll">All</button>
+        <button class="btn btn-sm filter-btn" onclick="filterRequests('Pending')" id="filterPending"  style="background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.3)">⏳ Pending</button>
+        <button class="btn btn-sm filter-btn" onclick="filterRequests('In Progress')" id="filterProgress" style="background:rgba(59,130,246,0.12);color:#93c5fd;border:1px solid rgba(59,130,246,0.3)">🔧 In Progress</button>
+        <button class="btn btn-sm filter-btn" onclick="filterRequests('Resolved')" id="filterResolved" style="background:rgba(16,185,129,0.12);color:var(--green-400);border:1px solid rgba(16,185,129,0.3)">✅ Resolved</button>
+        <span id="filterNote" style="margin-left:auto;font-size:0.75rem;color:var(--text-secondary)">Showing: All</span>
+      </div>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="section-card" style="animation-delay:0.2s">
+      <h2>📊 All Service Requests</h2>
+      <div class="table-wrapper">
+        <table id="adminTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student</th>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Location</th>
+              <th>Priority</th>
+              <th>Photo</th>
+              <th>Status</th>
+              <th>Message</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminBody">
+            <tr>
+              <td colspan="10">
+                <div class="empty-state">
+                  <div class="empty-icon">📭</div>
+                  <p>No service requests yet. Students will submit from their dashboard.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- OS Concepts Demo Card -->
+    <div class="section-card" style="animation-delay:0.35s">
+      <h2>⚙️ OS Concepts — Live Simulation</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
+
+        <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.18);border-radius:12px;padding:1.1rem;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">🔄</div>
+          <div style="font-weight:700;color:var(--green-300);margin-bottom:0.25rem;">Concurrency</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Multiple students submit simultaneously. Each request runs concurrently like separate OS processes.</div>
+        </div>
+
+        <div style="background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:1.1rem;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">📅</div>
+          <div style="font-weight:700;color:#fbbf24;margin-bottom:0.25rem;">Scheduling (FIFO / Priority)</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">High-priority requests are shown first. Mimics OS CPU scheduling algorithms.</div>
+        </div>
+
+        <div style="background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.2);border-radius:12px;padding:1.1rem;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">🗂️</div>
+          <div style="font-weight:700;color:#c4b5fd;margin-bottom:0.25rem;">Resource Allocation</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Each ticket is assigned to a staff member (resource). Simulates memory/CPU allocation.</div>
+        </div>
+
+        <div style="background:rgba(59,130,246,0.07);border:1px solid rgba(59,130,246,0.2);border-radius:12px;padding:1.1rem;">
+          <div style="font-size:1.3rem;margin-bottom:0.4rem;">🌐</div>
+          <div style="font-weight:700;color:#93c5fd;margin-bottom:0.25rem;">Client–Server (HTTP/REST)</div>
+          <div style="font-size:0.78rem;color:var(--text-secondary);">Browser sends HTTP GET/POST to server. REST APIs handle routing for each endpoint.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end page-wrapper -->
+
+  <div class="toast-container" id="toastContainer"></div>
+  
+  <!-- Resolution Modal -->
+  <div class="modal-overlay" id="resolutionModal">
+    <div class="modal">
+      <h3>✅ Resolve Request</h3>
+      <p>Please enter the action taken or a message for the student:</p>
+      <div class="form-group">
+        <label>Action Taken / Resolution</label>
+        <textarea id="resolutionText" placeholder="Describe how the issue was resolved..." required></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="closeModal">Cancel</button>
+        <button class="btn btn-resolve" id="submitResolution">Submit & Resolve</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>guardPage('admin');</script>
+  <script src="js/script.js"></script>
+</body>
+</html>
